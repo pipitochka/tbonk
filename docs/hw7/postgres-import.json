@@ -1,0 +1,7 @@
+{
+  "grafana_dashboard_id": 9628,
+  "uid": "000000039",
+  "title": "PostgreSQL Database",
+  "importedUrl": "/d/000000039/postgresql-database",
+  "datasource_uid": "victoriametrics"
+}
