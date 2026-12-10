@@ -2,7 +2,7 @@
 import os
 
 from prometheus_client import (
-    CollectorRegistry, Counter, GCCollector, Histogram, PlatformCollector,
+    CollectorRegistry, Counter, GCCollector, Gauge, Histogram, PlatformCollector,
     ProcessCollector, start_http_server,
 )
 
@@ -22,6 +22,8 @@ CREATED = Counter("tbonk_tasks_created_total", "Committed task creations", regis
 UPDATED = Counter("tbonk_tasks_updated_total", "Committed task updates", registry=REGISTRY)
 DELETED = Counter("tbonk_tasks_deleted_total", "Committed task deletions", registry=REGISTRY)
 COMPLETED = Counter("tbonk_tasks_completed_total", "Committed entries into done status", registry=REGISTRY)
+BUILD_INFO = Gauge("tbonk_build_info", "Running application version", ["version"], registry=REGISTRY)
+BUILD_INFO.labels(os.getenv("APP_VERSION", "dev")).set(1)
 
 ENDPOINT_OPERATIONS = {
     "list_tasks": "list", "get_task": "read", "create_task": "create",

@@ -1,0 +1,11 @@
+=== canary 90/10 -> 50/50 -> 0/100 ===
+80	{"status":"ok","version":"v2"}
+
+73	{"status":"ok","version":"v1"}
+
+77	{"status":"ok","version":"v2"}
+
+133	{"status":"ok","version":"v1"}
+
+17	{"status":"ok","version":"v2"}
+

@@ -1,0 +1,7 @@
+=== blue/green: v1, then v2, then rollback to v1 ===
+30	{"status":"ok","version":"v1"}
+
+30	{"status":"ok","version":"v1"}
+
+30	{"status":"ok","version":"v2"}
+

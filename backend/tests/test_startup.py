@@ -32,4 +32,7 @@ def test_liveness_does_not_require_database(monkeypatch):
         raise AssertionError("Liveness must not depend on PostgreSQL")
 
     monkeypatch.setattr(application, "get_connection", forbidden)
-    assert application.app.test_client().get("/live").status_code == 200
+    response = application.app.test_client().get("/live")
+    assert response.status_code == 200
+    assert response.json["version"] == "dev"
+    assert response.headers["X-App-Version"] == "dev"

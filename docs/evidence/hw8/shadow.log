@@ -1,0 +1,4 @@
+=== shadow: client sees v1, v2 receives a copy ===
+client responses:
+15	{"status":"ok","version":"v1"}
+
