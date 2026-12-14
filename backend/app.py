@@ -29,6 +29,7 @@ def start_request():
 @app.after_request
 def log_request(response):
     response.headers["X-Request-ID"] = g.request_id
+    response.headers["X-App-Version"] = app_version()
     duration = time.perf_counter() - g.started_at
     route = request.url_rule.rule if request.url_rule else "unmatched"
     observe_request(request.method, route, request.endpoint, response.status_code, duration)
@@ -45,6 +46,10 @@ def log_request(response):
             "duration_ms": round(duration * 1000, 3),
         }})
     return response
+
+
+def app_version() -> str:
+    return os.getenv("APP_VERSION", "dev")
 
 
 def database_url() -> str:
@@ -95,7 +100,7 @@ def find_task(task_id: int):
 
 @app.get("/live")
 def live():
-    return jsonify({"status": "ok"})
+    return jsonify({"status": "ok", "version": app_version()})
 
 
 @app.get("/health")

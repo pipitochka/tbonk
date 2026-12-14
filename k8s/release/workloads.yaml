@@ -1,0 +1,125 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tbonk-v1
+  namespace: tbonk
+spec:
+  selector:
+    app: tbonk-v1
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tbonk-v2
+  namespace: tbonk
+spec:
+  selector:
+    app: tbonk-v2
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tbonk-v1
+  namespace: tbonk
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tbonk-v1
+  template:
+    metadata:
+      labels:
+        app: tbonk-v1
+        version: v1
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: web
+          image: tbonk-tasks:hw8
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: APP_VERSION
+              value: v1
+          envFrom:
+            - configMapRef:
+                name: tbonk-config
+            - secretRef:
+                name: tbonk-db
+          startupProbe:
+            httpGet:
+              path: /live
+              port: http
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 5
+            periodSeconds: 5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tbonk-v2
+  namespace: tbonk
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tbonk-v2
+  template:
+    metadata:
+      labels:
+        app: tbonk-v2
+        version: v2
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: web
+          image: tbonk-tasks:hw8
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: APP_VERSION
+              value: v2
+          envFrom:
+            - configMapRef:
+                name: tbonk-config
+            - secretRef:
+                name: tbonk-db
+          startupProbe:
+            httpGet:
+              path: /live
+              port: http
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 5
+            periodSeconds: 5
