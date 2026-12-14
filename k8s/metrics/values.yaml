@@ -54,3 +54,12 @@ server:
               target_label: pod
             - source_labels: [__meta_kubernetes_pod_label_app]
               target_label: app
+            # Dashboard 9628 filters postgres_exporter by these labels.
+            - source_labels: [__meta_kubernetes_pod_label_app]
+              regex: postgres
+              target_label: kubernetes_namespace
+              replacement: tbonk
+            - source_labels: [__meta_kubernetes_pod_label_app]
+              regex: postgres
+              target_label: release
+              replacement: postgres
